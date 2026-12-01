@@ -559,16 +559,13 @@ GET /expenses/paymentMethods
 ```json
 {
   "paymentMethods": [
-    { "paymentMethodId": "2", "paymentMethodName": "Tarjeta de crédito", "active": true, "markAsPaid": true, "scope": "company", "subUserId": null, "ownerEmail": null, "ownerName": null },
-    { "paymentMethodId": "4", "paymentMethodName": "Efectivo", "active": true, "markAsPaid": false, "scope": "company", "subUserId": null, "ownerEmail": null, "ownerName": null },
-    { "paymentMethodId": "9b6c1f0e-2d4a-4c1b-8f3e-5a7d2c9e1b40", "paymentMethodName": "Tarjeta BBVA empresa", "active": true, "markAsPaid": false, "scope": "employee", "subUserId": "3f2a8c71-6b0e-4d59-9a14-e8c5b7d0f2a6", "ownerEmail": "ana@empresa.com", "ownerName": "Ana García" }
+    { "paymentMethodId": "2", "paymentMethodName": "Tarjeta de crédito", "active": true, "markAsPaid": true },
+    { "paymentMethodId": "4", "paymentMethodName": "Efectivo", "active": true, "markAsPaid": false }
   ]
 }
 ```
 
 Si `markAsPaid` es `true`, un gasto que recibe ese método de pago queda marcado como pagado (tiene `paidAt`).
-
-Cada empleado puede añadir sus propios métodos de pago (por ejemplo, su tarjeta de empresa) y elegir uno como predeterminado, que aparece ya seleccionado en cada gasto nuevo. La lista incluye los métodos de la empresa (`scope: "company"`) y los de todos los empleados (`scope: "employee"`), con `subUserId`, `ownerEmail` y `ownerName` del empleado. Un gasto puede llevar el `paymentMethodId` de un método de la empresa o del empleado que lo registró.
 
 Funciona igual que las categorías: un `paymentMethodId` nunca cambia y un método de pago no se elimina, solo se desactiva (`active: false`). El ERP puede asociar cada `paymentMethodId` a su propia forma de pago. Es el valor de `paymentMethodId` en cada gasto.
 
