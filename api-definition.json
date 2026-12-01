@@ -3,7 +3,7 @@
   "info": {
     "title": "Billivo API",
     "description": "Billivo public API. Create, query and update invoices, manage the invoice number series, and read the expenses of Billivo Gastos (Billivo Expenses) for an ERP integration.",
-    "version": "1.7.0"
+    "version": "1.8.0"
   },
   "servers": [
     {
@@ -1203,7 +1203,7 @@
       "get": {
         "tags": ["Expenses"],
         "summary": "List the payment methods of the expenses",
-        "description": "Returns the payment methods of the company. A paymentMethodId never changes, so the ERP can map each one to its own payment type.",
+        "description": "Returns the payment methods of the company and of all its employees. A paymentMethodId never changes, so the ERP can map each one to its own payment type. An expense has the paymentMethodId of a company method or of a method of the employee who registered it.",
         "security": [
           {
             "BearerAuth": []
@@ -1237,6 +1237,29 @@
                           "markAsPaid": {
                             "type": "boolean",
                             "description": "If true, an expense that gets this payment method is marked as paid (it gets a paidAt)."
+                          },
+                          "scope": {
+                            "type": "string",
+                            "enum": ["company", "employee"],
+                            "description": "company: a payment method of the company. employee: a payment method that an employee added for their own expenses."
+                          },
+                          "subUserId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "nullable": true,
+                            "description": "Id of the employee who owns the payment method. null for a company payment method."
+                          },
+                          "ownerEmail": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "ana@empresa.com",
+                            "description": "Email of the employee who owns the payment method. null for a company payment method."
+                          },
+                          "ownerName": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "Ana García",
+                            "description": "Name of the employee who owns the payment method. null for a company payment method or when the employee has no name."
                           }
                         }
                       }
