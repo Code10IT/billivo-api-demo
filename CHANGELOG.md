@@ -2,7 +2,7 @@
 
 All notable changes to the Billivo API are in this file.
 
-## 1.8.0 (unreleased)
+## 1.8.0 (03-12-2026)
 
 ### Added
 - `GET /expenses/paymentMethods`: employees can add their own payment methods (for example, their company card). The list now includes them with `scope` (`company` or `employee`), `subUserId`, `ownerEmail` and `ownerName`. Company payment methods have `scope` = `company` and the other three fields null.
